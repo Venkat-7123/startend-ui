@@ -1,0 +1,6 @@
+{
+  "name": "Startend AI IDE",
+  "description": "Next-generation precision intelligence IDE with multi-agent orchestration, live UI-to-code synchronization, and real-time process monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
