@@ -60,7 +60,7 @@ export const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
                   ? 'text-emerald-400'
                   : item.type === 'warn'
                   ? 'text-rose-400'
-                  : 'text-purple-400';
+                  : 'text-zinc-400';
 
               return (
                 <div

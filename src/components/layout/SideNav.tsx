@@ -61,8 +61,7 @@ export const SideNav: React.FC<SideNavProps> = ({
     {
       id: 'agents' as ActivityNav,
       icon: Bot,
-      label: 'Multi-Agent Swarm',
-      badge: agentCount,
+      label: 'Stage Agents',
       shortcut: '⌘3',
     },
   ];
@@ -95,12 +94,6 @@ export const SideNav: React.FC<SideNavProps> = ({
                 }`}
               />
 
-              {item.badge !== undefined && item.badge > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#00f2ff] text-[#042f2e] text-[9px] font-mono font-bold px-1 rounded-full min-w-[14px] h-[14px] flex items-center justify-center shadow-md border border-[#0a0a0d]">
-                  {item.badge}
-                </span>
-              )}
-
               {/* Tooltip */}
               <div className="absolute left-full ml-3 px-2.5 py-1 bg-[#181822] text-zinc-200 text-[11px] font-medium rounded-lg shadow-2xl border border-white/[0.1] opacity-0 group-hover:opacity-100 whitespace-nowrap z-50 pointer-events-none transition-all duration-150 transform group-hover:translate-x-0 -translate-x-1 flex items-center gap-2">
                 <span>{item.label}</span>
@@ -120,7 +113,7 @@ export const SideNav: React.FC<SideNavProps> = ({
         {/* Toggle Sidebar Collapse */}
         <button
           onClick={onToggleSidebar}
-          className="w-9 h-9 text-zinc-400 hover:text-cyan-300 hover:bg-white/[0.05] rounded-xl flex items-center justify-center transition-all relative group cursor-pointer"
+          className="w-9 h-9 text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.05] rounded-xl flex items-center justify-center transition-all relative group cursor-pointer"
           title={isSidebarOpen ? 'Collapse Sidebar (⌘B)' : 'Expand Sidebar (⌘B)'}
           aria-label="Toggle Sidebar"
         >
@@ -137,7 +130,7 @@ export const SideNav: React.FC<SideNavProps> = ({
         {/* Settings */}
         <button
           onClick={onOpenSettings}
-          className="w-9 h-9 text-zinc-400 hover:text-[#00f2ff] hover:bg-white/[0.05] rounded-xl flex items-center justify-center transition-all relative group cursor-pointer"
+          className="w-9 h-9 text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.05] rounded-xl flex items-center justify-center transition-all relative group cursor-pointer"
           title="IDE Settings (⌘,)"
           aria-label="Settings"
         >
@@ -150,7 +143,7 @@ export const SideNav: React.FC<SideNavProps> = ({
         {/* Account Profile */}
         <button
           onClick={onOpenAccount}
-          className="w-9 h-9 text-zinc-400 hover:text-purple-300 hover:bg-white/[0.05] rounded-xl flex items-center justify-center transition-all relative group cursor-pointer"
+          className="w-9 h-9 text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.05] rounded-xl flex items-center justify-center transition-all relative group cursor-pointer"
           title="Developer Profile & Quotas"
           aria-label="Developer Profile"
         >

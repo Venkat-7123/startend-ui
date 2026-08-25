@@ -16,7 +16,7 @@ export interface FileIconProps {
   isOpen?: boolean;
 }
 
-// Simple, clean line folder icon
+// Clean neutral folder icon
 export const FolderIcon: React.FC<{ isOpen?: boolean; size?: number; className?: string }> = ({
   isOpen = false,
   size = 14,
@@ -27,7 +27,7 @@ export const FolderIcon: React.FC<{ isOpen?: boolean; size?: number; className?:
       <FolderOpen
         size={size}
         strokeWidth={1.8}
-        className={`text-amber-400/90 flex-shrink-0 ${className}`}
+        className={`text-zinc-400 flex-shrink-0 ${className}`}
       />
     );
   }
@@ -36,12 +36,12 @@ export const FolderIcon: React.FC<{ isOpen?: boolean; size?: number; className?:
     <Folder
       size={size}
       strokeWidth={1.8}
-      className={`text-amber-400/90 flex-shrink-0 ${className}`}
+      className={`text-zinc-400 flex-shrink-0 ${className}`}
     />
   );
 };
 
-// Simple, clean line file icons
+// Clean neutral file icons
 export const FileIcon: React.FC<FileIconProps> = ({
   fileName,
   size = 14,
@@ -62,7 +62,7 @@ export const FileIcon: React.FC<FileIconProps> = ({
       <FileCode
         size={size}
         strokeWidth={1.8}
-        className={`text-cyan-400 flex-shrink-0 ${className}`}
+        className={`text-zinc-400 flex-shrink-0 ${className}`}
       />
     );
   }
@@ -73,7 +73,7 @@ export const FileIcon: React.FC<FileIconProps> = ({
       <FileJson
         size={size}
         strokeWidth={1.8}
-        className={`text-yellow-400/90 flex-shrink-0 ${className}`}
+        className={`text-zinc-400 flex-shrink-0 ${className}`}
       />
     );
   }
@@ -84,7 +84,7 @@ export const FileIcon: React.FC<FileIconProps> = ({
       <FileCog
         size={size}
         strokeWidth={1.8}
-        className={`text-purple-400 flex-shrink-0 ${className}`}
+        className={`text-zinc-400 flex-shrink-0 ${className}`}
       />
     );
   }
@@ -95,12 +95,12 @@ export const FileIcon: React.FC<FileIconProps> = ({
       <FileText
         size={size}
         strokeWidth={1.8}
-        className={`text-emerald-400/90 flex-shrink-0 ${className}`}
+        className={`text-zinc-400 flex-shrink-0 ${className}`}
       />
     );
   }
 
-  // Simple generic file
+  // Default fallback
   return (
     <File
       size={size}

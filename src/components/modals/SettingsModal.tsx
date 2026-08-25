@@ -64,7 +64,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
           {/* Editor Font Size */}
           <div className="space-y-1.5">
-            <label className="text-[12px] font-medium text-zinc-300 block">Editor Code Size (JetBrains Mono)</label>
+            <label className="text-[12px] font-medium text-zinc-300 block">Editor Code Size (Geist Mono)</label>
             <div className="flex gap-2">
               {['12px', '13px', '14px', '15px'].map((size) => (
                 <button

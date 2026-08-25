@@ -73,26 +73,26 @@ export const SearchSidebar: React.FC<SearchSidebarProps> = ({
 
   const getFileIcon = (fileName: string) => {
     if (fileName.endsWith('.tsx') || fileName.endsWith('.ts')) {
-      return <FileCode2 size={13} className="text-[#00f2ff] flex-shrink-0" strokeWidth={2} />;
+      return <FileCode2 size={13} className="text-zinc-400 flex-shrink-0" strokeWidth={1.8} />;
     }
     if (fileName.endsWith('.css')) {
-      return <FileType size={13} className="text-purple-400 flex-shrink-0" strokeWidth={2} />;
+      return <FileType size={13} className="text-zinc-400 flex-shrink-0" strokeWidth={1.8} />;
     }
     if (fileName.endsWith('.json')) {
-      return <FileJson size={13} className="text-amber-300 flex-shrink-0" strokeWidth={2} />;
+      return <FileJson size={13} className="text-zinc-400 flex-shrink-0" strokeWidth={1.8} />;
     }
     if (fileName.endsWith('.md')) {
-      return <FileText size={13} className="text-emerald-400 flex-shrink-0" strokeWidth={2} />;
+      return <FileText size={13} className="text-zinc-400 flex-shrink-0" strokeWidth={1.8} />;
     }
-    return <File size={13} className="text-zinc-500 flex-shrink-0" strokeWidth={1.8} />;
+    return <File size={13} className="text-zinc-400 flex-shrink-0" strokeWidth={1.8} />;
   };
 
   return (
-    <aside className="w-64 md:w-72 border-r border-white/[0.08] bg-[#0c0c10] flex flex-col flex-shrink-0 select-none z-10 font-sans">
+    <aside className="w-full h-full border-r border-white/[0.08] bg-[#0c0c10] flex flex-col flex-shrink-0 select-none z-10 font-sans">
       {/* Header */}
       <div className="h-9 border-b border-white/[0.08] flex items-center justify-between px-3 text-[11px] font-bold tracking-[0.06em] uppercase text-zinc-400 bg-[#0f0f14]">
         <div className="flex items-center gap-1.5">
-          <Search size={13} className="text-[#00f2ff]" strokeWidth={2.2} />
+          <Search size={13} className="text-zinc-400" strokeWidth={2} />
           <span className="text-zinc-200">SEARCH FILES</span>
         </div>
         <button
@@ -130,7 +130,7 @@ export const SearchSidebar: React.FC<SearchSidebarProps> = ({
 
         <button
           onClick={() => setShowReplace(!showReplace)}
-          className="text-[11px] text-zinc-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer font-mono"
+          className="text-[11px] text-zinc-400 hover:text-zinc-200 flex items-center gap-1 cursor-pointer font-mono"
         >
           {showReplace ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
           <span>Replace</span>
@@ -169,13 +169,13 @@ export const SearchSidebar: React.FC<SearchSidebarProps> = ({
           <div key={res.file.id} className="border-b border-white/[0.04] pb-1">
             <button
               onClick={() => onSelectFile(res.file)}
-              className="w-full flex items-center justify-between px-3 py-1.5 text-[12px] text-cyan-300 hover:bg-white/[0.04] cursor-pointer text-left font-medium"
+              className="w-full flex items-center justify-between px-3 py-1.5 text-[12px] text-zinc-200 hover:text-white hover:bg-white/[0.04] cursor-pointer text-left font-medium"
             >
               <div className="flex items-center gap-1.5 truncate">
                 {getFileIcon(res.file.name)}
                 <span className="truncate">{res.file.name}</span>
               </div>
-              <span className="text-[10px] bg-white/[0.06] text-zinc-300 px-1.5 py-0.2 rounded-full shrink-0">
+              <span className="text-[10px] bg-white/[0.06] text-zinc-400 px-1.5 py-0.2 rounded-full shrink-0 font-mono">
                 {res.lines.length}
               </span>
             </button>

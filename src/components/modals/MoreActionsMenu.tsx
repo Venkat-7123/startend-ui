@@ -75,7 +75,7 @@ export const MoreActionsMenu: React.FC<MoreActionsMenuProps> = ({
             className="w-full px-3.5 py-2 text-left hover:bg-white/[0.06] text-zinc-300 hover:text-white flex items-center justify-between cursor-pointer transition-colors"
           >
             <div className="flex items-center gap-2.5">
-              <History size={15} className="text-purple-400" />
+              <History size={15} className="text-zinc-400" />
               <span>Version History</span>
             </div>
           </button>

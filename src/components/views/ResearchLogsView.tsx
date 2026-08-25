@@ -25,13 +25,13 @@ interface ResearchLogsViewProps {
 }
 
 export const ResearchLogsView: React.FC<ResearchLogsViewProps> = ({
-  agents: initialAgents,
+  agents: initialAgents = [],
   selectedAgentId = 'research-agent',
   onSelectAgent,
   onTriggerAgentStep,
   onInjectConstraint,
 }) => {
-  const [agents, setAgents] = useState<AgentProcess[]>(initialAgents);
+  const [agents, setAgents] = useState<AgentProcess[]>(initialAgents || []);
   const [currentAgentId, setCurrentAgentId] = useState<string>(selectedAgentId);
   const [isAutoStreaming, setIsAutoStreaming] = useState(true);
   const [showInjectModal, setShowInjectModal] = useState(false);
@@ -39,7 +39,7 @@ export const ResearchLogsView: React.FC<ResearchLogsViewProps> = ({
   const [filterTag, setFilterTag] = useState<string>('ALL');
 
   useEffect(() => {
-    setAgents(initialAgents);
+    setAgents(initialAgents || []);
   }, [initialAgents]);
 
   useEffect(() => {
@@ -155,20 +155,22 @@ export const ResearchLogsView: React.FC<ResearchLogsViewProps> = ({
 
   const getAgentIcon = (id: string) => {
     if (id === 'research-agent') return <Globe size={14} className="text-[#00f2ff]" />;
-    if (id === 'planning-agent') return <Workflow size={14} className="text-[#c084fc]" />;
-    if (id === 'ui-design-agent') return <Brush size={14} className="text-cyan-300" />;
-    return <Code2 size={14} className="text-purple-300" />;
+    if (id === 'planning-agent') return <Workflow size={14} className="text-zinc-300" />;
+    if (id === 'ui-design-agent') return <Brush size={14} className="text-zinc-300" />;
+    return <Code2 size={14} className="text-zinc-300" />;
   };
 
+  const activeLogs = Array.isArray(activeAgent?.logs) ? activeAgent.logs : [];
+
   const filteredLogs = activeAgent
-    ? activeAgent.logs.filter((log) => {
+    ? activeLogs.filter((log) => {
         if (filterTag === 'ALL') return true;
         return log.tag === filterTag;
       })
     : [];
 
   const availableTags = activeAgent
-    ? ['ALL', ...Array.from(new Set(activeAgent.logs.map((l) => l.tag)))]
+    ? ['ALL', ...Array.from(new Set(activeLogs.map((l) => l.tag).filter(Boolean)))]
     : ['ALL'];
 
   return (
@@ -195,15 +197,6 @@ export const ResearchLogsView: React.FC<ResearchLogsViewProps> = ({
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]'
                 }`}
               >
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    isIdle
-                      ? 'bg-zinc-600'
-                      : isSelected
-                      ? 'bg-[#00f2ff] shadow-[0_0_8px_#00f2ff] animate-pulse'
-                      : 'bg-cyan-500/70'
-                  }`}
-                />
                 <span>{agent.name}</span>
                 <span className="text-[9px] px-1 rounded bg-white/[0.06] text-zinc-400 font-normal">
                   {agent.logs.length}
@@ -261,7 +254,7 @@ export const ResearchLogsView: React.FC<ResearchLogsViewProps> = ({
                     <h2 className="text-[15px] font-bold text-white tracking-tight">
                       {activeAgent.name}
                     </h2>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-purple-500/15 text-purple-300 border border-purple-400/20">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-sans font-medium bg-white/[0.06] text-zinc-300 border border-white/[0.08]">
                       {activeAgent.modelBadge || 'Interactions API'}
                     </span>
                   </div>
@@ -340,7 +333,7 @@ export const ResearchLogsView: React.FC<ResearchLogsViewProps> = ({
                         key={log.id}
                         className={`border rounded-lg p-3 space-y-1.5 my-1.5 ${
                           isDirective
-                            ? 'bg-purple-950/20 border-purple-500/30'
+                            ? 'bg-[#141520] border-cyan-500/30'
                             : 'bg-[#121218] border-white/[0.06]'
                         }`}
                       >
@@ -349,7 +342,7 @@ export const ResearchLogsView: React.FC<ResearchLogsViewProps> = ({
                           <span
                             className={`font-bold text-[11px] px-1.5 py-0.2 rounded ${
                               isDirective
-                                ? 'bg-purple-500/20 text-purple-300'
+                                ? 'bg-cyan-500/20 text-cyan-300'
                                 : 'bg-cyan-500/10 text-cyan-400'
                             }`}
                           >
@@ -366,7 +359,7 @@ export const ResearchLogsView: React.FC<ResearchLogsViewProps> = ({
                               <span
                                 className={
                                   line.startsWith('>')
-                                    ? 'text-purple-300 font-semibold'
+                                    ? 'text-cyan-300 font-semibold'
                                     : 'text-zinc-300'
                                 }
                               >

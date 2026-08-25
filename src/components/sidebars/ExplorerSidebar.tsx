@@ -259,27 +259,27 @@ export const ExplorerSidebar: React.FC<ExplorerSidebarProps> = ({
             const isFolderSelected = selectedPath === node.path;
 
             return (
-              <div key={node.id} className="select-none">
+              <div key={node.id} className="select-none font-sans">
                 <div
                   onClick={() => {
                     toggleFolder(node.path);
                   }}
                   onContextMenu={(e) => handleContextMenu(e, node)}
-                  className={`flex items-center justify-between h-[26px] px-1.5 text-zinc-300 text-[12px] font-mono cursor-pointer rounded-md group transition-colors duration-100 ${
-                    isFolderSelected ? 'bg-white/[0.07] text-white font-medium' : 'hover:bg-white/[0.04]'
+                  className={`flex items-center justify-between h-[28px] px-1.5 font-sans text-[13px] font-semibold cursor-pointer rounded-md group transition-colors duration-100 ${
+                    isFolderSelected ? 'bg-white/[0.07] text-white' : 'text-zinc-300 hover:bg-white/[0.04]'
                   }`}
                   style={{ paddingLeft: `${depth * 14 + 6}px` }}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="text-zinc-500 group-hover:text-zinc-300 flex-shrink-0 transition-colors">
                       {isFolderOpen ? (
-                        <ChevronDown size={11} strokeWidth={2.2} />
+                        <ChevronDown size={12} strokeWidth={2.2} />
                       ) : (
-                        <ChevronRight size={11} strokeWidth={2.2} />
+                        <ChevronRight size={12} strokeWidth={2.2} />
                       )}
                     </span>
                     <FolderIcon isOpen={isFolderOpen} size={15} />
-                    <span className="truncate text-zinc-300 group-hover:text-white transition-colors">
+                    <span className="truncate text-zinc-300 group-hover:text-white transition-colors font-sans text-[13px] font-semibold">
                       {node.name}
                     </span>
                   </div>
@@ -304,7 +304,7 @@ export const ExplorerSidebar: React.FC<ExplorerSidebarProps> = ({
             return (
               <div
                 key={node.id}
-                className="flex items-center h-[26px] px-2 bg-white/[0.06] rounded-md my-0.5"
+                className="flex items-center h-[28px] px-2 bg-white/[0.06] rounded-md my-0.5"
                 style={{ paddingLeft: `${depth * 14 + 18}px` }}
               >
                 <input
@@ -326,7 +326,7 @@ export const ExplorerSidebar: React.FC<ExplorerSidebarProps> = ({
                     setFileRenameId(null);
                   }}
                   autoFocus
-                  className="w-full bg-[#09090c] border border-cyan-400 text-[11px] font-mono text-white px-1.5 py-0.5 rounded outline-none shadow-sm"
+                  className="w-full bg-[#09090c] border border-cyan-400 font-sans text-[13px] font-medium text-white px-1.5 py-0.5 rounded outline-none shadow-sm"
                 />
               </div>
             );
@@ -340,16 +340,16 @@ export const ExplorerSidebar: React.FC<ExplorerSidebarProps> = ({
                 onSelectFile(node);
               }}
               onContextMenu={(e) => handleContextMenu(e, node)}
-              className={`flex items-center justify-between h-[26px] px-2 text-[12px] font-mono cursor-pointer rounded-md transition-colors duration-100 select-none my-[1px] ${
+              className={`flex items-center justify-between h-[28px] px-2 font-sans text-[14px] font-medium cursor-pointer rounded-md transition-colors duration-100 select-none my-[1px] ${
                 isSelected
-                  ? 'bg-white/[0.09] text-white font-medium shadow-sm'
+                  ? 'bg-white/[0.09] text-white shadow-sm'
                   : 'text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200'
               }`}
               style={{ paddingLeft: `${depth * 14 + 18}px` }}
             >
               <div className="flex items-center gap-2 min-w-0">
                 <FileIcon fileName={node.name} size={15} />
-                <span className={`truncate ${isSelected ? 'text-white' : 'text-zinc-300'}`}>
+                <span className={`truncate font-sans text-[14px] ${isSelected ? 'text-white font-medium' : 'text-zinc-300'}`}>
                   {node.name}
                 </span>
               </div>
@@ -363,13 +363,13 @@ export const ExplorerSidebar: React.FC<ExplorerSidebarProps> = ({
   return (
     <aside
       ref={sidebarRef}
-      className="w-56 md:w-60 border-r border-white/[0.08] bg-[#0c0c10] flex flex-col flex-shrink-0 select-none z-10 relative"
+      className="w-full h-full border-r border-white/[0.08] bg-[#0c0c10] flex flex-col flex-shrink-0 select-none z-10 relative font-sans"
     >
       {/* Explorer Section Header with Project Name */}
-      <div className="h-9 border-b border-white/[0.08] flex items-center justify-between px-3 text-[11px] font-bold tracking-[0.06em] text-zinc-400 bg-[#0f0f14]">
+      <div className="h-9 border-b border-white/[0.08] flex items-center justify-between px-3 text-[11px] font-semibold tracking-[0.06em] text-zinc-400 bg-[#0f0f14] font-sans">
         <div className="flex items-center gap-1.5 min-w-0 pr-2">
-          <Folder size={13} className="text-amber-400/90 flex-shrink-0" strokeWidth={2} />
-          <span className="text-zinc-200 truncate uppercase font-semibold">
+          <Folder size={13} className="text-zinc-400 flex-shrink-0" strokeWidth={1.8} />
+          <span className="text-zinc-200 truncate uppercase font-semibold font-sans text-[11px]">
             {projectName}
           </span>
         </div>
@@ -377,14 +377,14 @@ export const ExplorerSidebar: React.FC<ExplorerSidebarProps> = ({
           <button
             onClick={() => startCreate('file')}
             title="New File"
-            className="w-6 h-6 flex items-center justify-center hover:text-[#00f2ff] text-zinc-400 rounded-md hover:bg-white/[0.06] cursor-pointer transition-colors"
+            className="w-6 h-6 flex items-center justify-center hover:text-zinc-100 text-zinc-400 rounded-md hover:bg-white/[0.06] cursor-pointer transition-colors"
           >
             <FilePlus size={13} strokeWidth={1.8} />
           </button>
           <button
             onClick={() => startCreate('folder')}
             title="New Folder"
-            className="w-6 h-6 flex items-center justify-center hover:text-[#00f2ff] text-zinc-400 rounded-md hover:bg-white/[0.06] cursor-pointer transition-colors"
+            className="w-6 h-6 flex items-center justify-center hover:text-zinc-100 text-zinc-400 rounded-md hover:bg-white/[0.06] cursor-pointer transition-colors"
           >
             <FolderPlus size={13} strokeWidth={1.8} />
           </button>

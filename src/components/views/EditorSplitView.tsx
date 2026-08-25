@@ -256,7 +256,7 @@ export default function DashboardCard() {
                     onClick={() => setSelectedElement('action-col')}
                     className={`col-span-1 space-y-2 cursor-pointer rounded-xl p-2 transition-all ${
                       selectedElement === 'action-col'
-                        ? 'ring-1 ring-purple-400 bg-purple-400/[0.04] shadow-[0_0_12px_rgba(192,132,252,0.1)]'
+                        ? 'ring-1 ring-cyan-400 bg-cyan-400/[0.04] shadow-[0_0_12px_rgba(0,242,255,0.1)]'
                         : 'hover:bg-white/[0.03]'
                     }`}
                   >
@@ -325,7 +325,7 @@ export default function DashboardCard() {
       <section className="flex-1 flex flex-col border-b md:border-b-0 md:border-r border-white/[0.08] bg-[#09090c] min-w-0">
         <div className="h-8 border-b border-white/[0.08] bg-[#0f0f14] px-3 flex items-center justify-between select-none">
           <div className="flex items-center gap-1.5 text-[12px] font-mono text-zinc-300">
-            <Code2 size={13} className="text-purple-400" strokeWidth={2} />
+            <Code2 size={13} className="text-zinc-400" strokeWidth={1.8} />
             <span>DashboardCard.tsx</span>
           </div>
           <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/[0.05] text-zinc-400">

@@ -245,8 +245,8 @@ export const OutputRuntimeView: React.FC<OutputRuntimeViewProps> = ({
                     <h3 className="text-[14px] font-semibold text-white">Atmospheric Noir</h3>
                     <p className="text-[12px] text-zinc-400 leading-relaxed">Dynamic WebGL shader landscape generator.</p>
                   </div>
-                  <div className="border border-white/[0.08] rounded-xl bg-[#121218] p-5 space-y-3 hover:border-purple-400/40 transition-all group">
-                    <div className="h-28 bg-[#181822] rounded-lg flex items-center justify-center text-zinc-500 group-hover:text-purple-400 transition-colors">
+                  <div className="border border-white/[0.08] rounded-xl bg-[#121218] p-5 space-y-3 hover:border-white/[0.2] transition-all group">
+                    <div className="h-28 bg-[#181822] rounded-lg flex items-center justify-center text-zinc-500 group-hover:text-zinc-200 transition-colors">
                       <Sparkles size={28} />
                     </div>
                     <h3 className="text-[14px] font-semibold text-white">Vector Fluidity</h3>
@@ -345,7 +345,7 @@ export const OutputRuntimeView: React.FC<OutputRuntimeViewProps> = ({
               <span>GET /api/v2/reference</span>
               <span className="text-zinc-400">200 OK (38ms)</span>
             </div>
-            <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06] text-purple-300 flex justify-between items-center">
+            <div className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06] text-zinc-200 flex justify-between items-center">
               <span>POST /api/models/v4/plan</span>
               <span className="text-zinc-400">200 OK (112ms)</span>
             </div>

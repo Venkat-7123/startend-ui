@@ -181,7 +181,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                   <div className="flex items-center gap-3">
                     <FileCode
                       size={16}
-                      className="text-purple-400 group-hover:scale-110 transition-transform"
+                      className="text-zinc-400 group-hover:text-cyan-300 group-hover:scale-110 transition-transform"
                     />
                     <span className="font-mono text-[12px]">{file.name}</span>
                   </div>

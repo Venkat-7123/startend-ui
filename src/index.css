@@ -1,7 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Geist", "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 @layer base {
   :root {
+    --font-sans: "Geist", "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
     --surface-bg: #09090b;
     --surface-panel: #111114;
     --surface-card: #16161a;
@@ -17,9 +25,6 @@
     --cyan-primary: #00f2ff;
     --cyan-glow: rgba(0, 242, 255, 0.25);
     --cyan-muted: #008b94;
-    
-    --purple-primary: #c084fc;
-    --purple-glow: rgba(192, 132, 252, 0.25);
     
     --emerald-primary: #10b981;
     --emerald-glow: rgba(16, 185, 129, 0.2);
@@ -43,7 +48,7 @@
     padding: 0;
     background-color: var(--surface-bg);
     color: var(--text-main);
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -103,17 +108,6 @@
   }
 }
 
-@keyframes pulseGlowPurple {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 10px rgba(192, 132, 252, 0.4);
-  }
-  50% {
-    opacity: 0.6;
-    box-shadow: 0 0 4px rgba(192, 132, 252, 0.1);
-  }
-}
-
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -149,22 +143,11 @@
   animation: pulseGlow 2s infinite ease-in-out;
 }
 
-.animate-pulse-glow-purple {
-  animation: pulseGlowPurple 2s infinite ease-in-out;
-}
-
 /* Agent blinking cursors */
 .cursor-blink::after {
   content: '█';
   animation: blink 1s step-end infinite;
   color: #00f2ff;
-  margin-left: 4px;
-}
-
-.cursor-blink-purple::after {
-  content: '█';
-  animation: blink 1s step-end infinite;
-  color: #c084fc;
   margin-left: 4px;
 }
 
@@ -189,19 +172,9 @@
   border: 1px solid rgba(0, 242, 255, 0.2);
 }
 
-.card-gradient-purple {
-  background: linear-gradient(180deg, rgba(192, 132, 252, 0.04) 0%, rgba(22, 22, 26, 0.8) 100%);
-  border: 1px solid rgba(192, 132, 252, 0.2);
-}
-
 .glow-border-cyan {
   border-color: rgba(0, 242, 255, 0.4);
   box-shadow: 0 0 16px rgba(0, 242, 255, 0.15);
-}
-
-.glow-border-purple {
-  border-color: rgba(192, 132, 252, 0.4);
-  box-shadow: 0 0 16px rgba(192, 132, 252, 0.15);
 }
 
 .btn-cyan-primary {
